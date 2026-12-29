@@ -55,9 +55,19 @@ class ForcepointConnector(BaseConnector):
         login_params = {"authenticationkey": self._force_auth_key}
 
         try:
-            r = session.post(self.url + "/login", data=json.dumps(login_params), headers=self.h, verify=self._verify)
+            r = session.post(
+                self.url + "/login",
+                data=json.dumps(login_params),
+                headers=self.h,
+                verify=self._verify,
+            )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                None,
+            )
 
         return RetVal(action_result.set_status(phantom.APP_SUCCESS, r))
 
@@ -98,7 +108,9 @@ class ForcepointConnector(BaseConnector):
             new_list = {"name": group, "comment": "BadIPList from Phantom"}
             new_list_content = {"ip": [param["ip"]]}
 
-            r = session.get(self.url + "/elements/ip_list", data=json.dumps(new_list), headers=self.h)
+            r = session.get(
+                self.url + "/elements/ip_list", data=json.dumps(new_list), headers=self.h
+            )
             r.raise_for_status()
             ip_lists = r.json()["result"]
             for entry in ip_lists:
@@ -106,13 +118,17 @@ class ForcepointConnector(BaseConnector):
                     elem_url = entry["href"]
                     break
             else:
-                r = session.post(self.url + "/elements/ip_list", data=json.dumps(new_list), headers=self.h)
+                r = session.post(
+                    self.url + "/elements/ip_list", data=json.dumps(new_list), headers=self.h
+                )
                 r.raise_for_status()
                 elem_url = r.headers["location"]
 
             r = session.get(elem_url, headers=self.h)
             r.raise_for_status()
-            elem_content_url = next(entry["href"] for entry in r.json()["link"] if entry["rel"] == "ip_address_list")
+            elem_content_url = next(
+                entry["href"] for entry in r.json()["link"] if entry["rel"] == "ip_address_list"
+            )
 
             r = session.get(elem_content_url, headers=self.h)
             r.raise_for_status()

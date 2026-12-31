@@ -8,7 +8,7 @@
     "logo_dark": "logo_forcepoint_dark.svg",
     "product_name": "Forcepoint NGFW",
     "product_version_regex": ".*",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "publisher": "Martin Ohl",
     "contributors": [
         {
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-07-21T05:02:07.195542Z",
     "package_name": "phantom_forcepoint",
     "main_module": "forcepoint_connector.py",
-    "min_phantom_version": "5.5.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "fips_compliant": false,
     "configuration": {
@@ -143,9 +143,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }

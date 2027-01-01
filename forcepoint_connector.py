@@ -1,4 +1,4 @@
-# File: forcepoint_connector.py
+# This source file is forcepoint_connector.py.
 #
 # Copyright Martin Ohl 2021-2026
 #
@@ -20,7 +20,6 @@ import json
 import phantom.app as phantom
 
 # Usage of the consts file is recommended
-# from forcepoint_consts import *
 import requests
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector

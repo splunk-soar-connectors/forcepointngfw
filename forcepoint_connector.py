@@ -151,7 +151,7 @@ class ForcepointConnector(BaseConnector):
             r.raise_for_status()
             self._logout(action_result, session)
 
-        except:
+        except BaseException:
             self.set_status(phantom.APP_ERROR, "Couldn't update the IP List")
             self.append_to_message("Couldn't update the Forcepoint SMC")
             action_result.set_status(phantom.APP_ERROR, "Couldn't updat ethe Forcepoint SMC")
